@@ -261,7 +261,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen>
                 FadeSlideIn(
                     delay: const Duration(milliseconds: 300),
                     child: _kv(context.t('detail.category'),
-                        context.t('cat.${r.category}'))),
+                        labelForCategory(r.category, context))),
                 FadeSlideIn(
                     delay: const Duration(milliseconds: 340),
                     child: _kv(context.t('detail.submitted_on'),
