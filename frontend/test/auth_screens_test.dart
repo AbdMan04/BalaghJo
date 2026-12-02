@@ -146,6 +146,36 @@ void main() {
     expect(find.text(t('register.password_min')), findsOneWidget);
   });
 
+  for (final arabic in [false, true]) {
+    testWidgets(
+        'sign-in and create-account headers start at the same edge '
+        '(${arabic ? 'ar' : 'en'})', (tester) async {
+      const width = 393.0;
+      _usePhone(tester, const Size(width, 852));
+      // Expected inset: the header column's start padding plus the title's.
+      const inset = 24.0;
+      for (final (screen, titleKey) in [
+        (const LoginScreen(), 'login.welcome_back'),
+        (const RegisterScreen(), 'register.create_account'),
+      ]) {
+        // The test font draws every glyph a full em wide; half-size text
+        // makes the header narrower than the screen, as real fonts do, so a
+        // header that shrinks to its text would show up as centered.
+        final locale =
+            await _pumpAuth(tester, screen, arabic: arabic, textScale: 0.5);
+        final title =
+            find.text(AppStrings.ofLocaleState(locale, titleKey)).first;
+        if (arabic) {
+          expect(tester.getTopRight(title).dx, width - inset,
+              reason: '$titleKey should end at the right edge');
+        } else {
+          expect(tester.getTopLeft(title).dx, inset,
+              reason: '$titleKey should start at the left edge');
+        }
+      }
+    });
+  }
+
   for (final screen in const <Widget>[
     OnboardingScreen(),
     LoginScreen(),

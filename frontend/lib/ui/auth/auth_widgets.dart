@@ -137,7 +137,10 @@ class _LanguageBar extends StatelessWidget {
   }
 }
 
-/// Centers [child] in a column no wider than [authMaxWidth].
+/// Centers a full-width column, no wider than [authMaxWidth], holding
+/// [child]. The column always takes the full width (up to the cap), so
+/// start-aligned content sits at the start edge however short it is,
+/// instead of shrinking to its text and being centered.
 class _AuthColumn extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -147,7 +150,10 @@ class _AuthColumn extends StatelessWidget {
   Widget build(BuildContext context) => Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: authMaxWidth),
-          child: Padding(padding: padding, child: child),
+          child: SizedBox(
+            width: double.infinity,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       );
 }
