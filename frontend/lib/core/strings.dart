@@ -33,7 +33,7 @@ class AppStrings {
     'login.password_hint': 'Your password',
     'login.sign_in': 'Sign In',
     'login.no_account': "Don't have an account? ",
-    'login.sign_up_link': 'Sign Up',
+    'login.sign_up_link': 'Create one',
     'login.invalid_phone': 'Phone must start with 077, 078, or 079',
     'login.enter_phone': 'Enter your phone number',
     'login.phone_not_registered': 'Incorrect Phone Number!',
@@ -53,9 +53,17 @@ class AppStrings {
     'register.password': 'PASSWORD',
     'register.password_hint': 'Create a password',
     'register.password_min': 'Min 6 characters',
-    'register.sign_up': 'Sign Up',
+    'register.sign_up': 'Create Account',
     'register.have_account': 'Already have an account? ',
     'register.sign_in_link': 'Sign In',
+    'onb.report':
+        'Spotted a pothole, an overflowing bin or a broken street light? '
+            'Take a photo and pin the exact spot on the map.',
+    'onb.record':
+        'Your report gets its own number, like RPT-0427, and goes straight '
+            "to the municipality's dashboard.",
+    'onb.change': 'Follow it from Pending to In Progress to Resolved, with a '
+        'notification at every step.',
     'home.welcome': 'Welcome',
     'home.stat_total': 'Total',
     'home.stat_resolved': 'Resolved',
@@ -324,6 +332,12 @@ class AppStrings {
     'register.sign_up': 'إنشاء حساب',
     'register.have_account': 'لديك حساب بالفعل؟ ',
     'register.sign_in_link': 'تسجيل الدخول',
+    'onb.report': 'رأيت حفرة أو حاوية ممتلئة أو إنارة معطّلة؟ '
+        'التقط صورة وحدّد المكان بدقة على الخريطة.',
+    'onb.record': 'يحصل بلاغك على رقم خاص به مثل RPT-0427، '
+        'ويصل مباشرة إلى لوحة تحكم البلدية.',
+    'onb.change': 'تابعه من «قيد الانتظار» إلى «قيد المعالجة» ثم «تم الحل»، '
+        'مع إشعار عند كل خطوة.',
     'home.welcome': 'مرحباً',
     'home.stat_total': 'الإجمالي',
     'home.stat_resolved': 'تم الحل',

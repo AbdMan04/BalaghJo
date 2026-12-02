@@ -31,21 +31,24 @@ void showLanguagePicker(
 
 /// A compact rounded rectangle that always shows the current language
 /// (e.g. "English" or "العربية"). Tapping it opens [showLanguagePicker].
+/// Set [onDark] when it sits on an asphalt background.
 class LanguagePickerButton extends StatelessWidget {
   final String title;
   final String enLabel;
   final String arLabel;
+  final bool onDark;
   const LanguagePickerButton({
     super.key,
     required this.title,
     required this.enLabel,
     required this.arLabel,
+    this.onDark = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final isArabic = context.watch<LocaleState>().isArabic;
-    return OutlinedButton(
+    return OutlinedButton.icon(
       key: const ValueKey('language-picker-button'),
       onPressed: () => showLanguagePicker(
         context,
@@ -54,15 +57,22 @@ class LanguagePickerButton extends StatelessWidget {
         arLabel: arLabel,
       ),
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.ink,
-        side: const BorderSide(color: AppColors.border),
+        foregroundColor: onDark ? Colors.white : AppColors.ink,
+        side: BorderSide(
+            color: onDark ? const Color(0x4DFFFFFF) : AppColors.border),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+        // ButtonStyle.textStyle replaces the inherited style, so derive it
+        // from the theme to keep the app font.
+        textStyle: Theme.of(context)
+            .textTheme
+            .labelSmall
+            ?.copyWith(fontSize: 11, fontWeight: FontWeight.w800),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
       ),
-      child: Text(isArabic ? arLabel : enLabel),
+      icon: const Icon(Icons.language, size: 15),
+      label: Text(isArabic ? arLabel : enLabel),
     );
   }
 }
